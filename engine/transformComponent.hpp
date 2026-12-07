@@ -5,7 +5,6 @@
 #include <glm/gtx/quaternion.hpp>
 #include <glm/gtx/transform.hpp>
 
-
 // Transform component
 // Handles the position, rotation, and scale of an entity in 3D space
 // AffineTransform or "Pose" matrix.
@@ -34,6 +33,10 @@ public:
     scale = s;
     transformDirty = true;
   }
+
+  const glm::vec3 GetFront() const { return rotation * glm::vec3(0.0f, 0.0f, -1.0f); }
+  const glm::vec3 GetUp() const { return rotation * glm::vec3(0.0f, 1.0f, 0.0f); }
+  const glm::vec3 GetRight() const { return rotation * glm::vec3(1.0f, 0.0f, 0.0f); }
 
   const glm::vec3 &GetPosition() const { return position; }
   const glm::quat &GetRotation() const { return rotation; }

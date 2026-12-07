@@ -1,0 +1,75 @@
+<div id="plane-projection">
+  <h3>A plane viewed edge-on</h3>
+  <svg class="projection-diagram" role="img" aria-label="A point on the plane y equals 3 projects onto the normal axis at distance 3 from the origin."></svg>
+  <label class="form-label" for="plane-point-x">Move the point along the plane: x = <output id="plane-x-value" class="tabular-nums">3.0</output></label>
+  <input id="plane-point-x" class="form-range" type="range" min="1" max="4" step="0.1" value="3">
+  <div id="plane-result" class="tabular-nums" aria-live="polite"></div>
+</div>
+<style>
+  #plane-projection { display: grid; gap: calc(var(--font-size-base) * .5); }
+  #plane-projection .projection-diagram { display: block; width: 100%; overflow: visible; }
+  #plane-projection .projection-diagram text { fill: var(--foreground); font: inherit; }
+  #plane-projection .axis { stroke: var(--border); stroke-width: 1; }
+  #plane-projection .plane { stroke: var(--muted-foreground); stroke-width: 2; }
+  #plane-projection .point-vector { stroke: var(--viz-series-2); stroke-width: 2; }
+  #plane-projection .normal { stroke: var(--viz-series-1); stroke-width: 3; }
+  #plane-projection .projection { stroke: var(--viz-series-1); stroke-width: 5; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('plane-projection');
+  const svg = root.querySelector('.projection-diagram');
+  const slider = root.querySelector('#plane-point-x');
+  const value = root.querySelector('#plane-x-value');
+  const result = root.querySelector('#plane-result');
+  function draw() {
+    const width = root.getBoundingClientRect().width || 600;
+    const scale = Math.min(52, (width - 80) / 8);
+    const height = 6 * scale + 65;
+    const ox = width / 2;
+    const oy = height - 45;
+    const py = oy - 3 * scale;
+    const x = Number(slider.value);
+    const px = ox + x * scale;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('height', height);
+    svg.innerHTML = `
+      <defs>
+        <marker id="plane-arrow-point" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="var(--viz-series-2)"/></marker>
+        <marker id="plane-arrow-normal" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" fill="var(--viz-series-1)"/></marker>
+      </defs>
+      <line class="axis" x1="20" y1="${oy}" x2="${width - 20}" y2="${oy}"/>
+      <text x="${width - 25}" y="${oy + 22}">x</text>
+      <line class="axis" x1="${ox}" y1="${oy + 8}" x2="${ox}" y2="25"/>
+      <line class="plane" x1="20" y1="${py}" x2="${width - 20}" y2="${py}"/>
+      <text x="20" y="${py - 12}">Plane y = 3</text>
+      <line class="point-vector" x1="${ox}" y1="${oy}" x2="${px}" y2="${py}" marker-end="url(#plane-arrow-point)"/>
+      <line class="projection" x1="${ox}" y1="${oy}" x2="${ox}" y2="${py}"/>
+      <text x="${ox - 13}" y="${(oy + py) / 2}" text-anchor="end">d = 3</text>
+      <path d="M${ox} ${py + 10} h10 v-10" fill="none" stroke="var(--foreground)"/>
+      <line class="normal" x1="${ox}" y1="${py}" x2="${ox}" y2="${py - scale}" marker-end="url(#plane-arrow-normal)"/>
+      <text x="${ox + 12}" y="${py - scale - 12}">n = (0, 1)</text>
+      <circle cx="${ox}" cy="${oy}" r="4" fill="var(--foreground)"/>
+      <circle cx="${ox}" cy="${py}" r="4" fill="var(--viz-series-1)"/>
+      <circle cx="${px}" cy="${py}" r="5" fill="var(--viz-series-2)"/>
+      <text x="${px}" y="${py + 27}" text-anchor="middle">P</text>
+      <text x="${ox}" y="${oy + 27}" text-anchor="middle">Origin (0, 0)</text>`;
+    value.textContent = x.toFixed(1);
+    result.textContent = `P = (${x.toFixed(1)}, 3) · Perpendicular distance = 3`;
+  }
+  function restore(state) {
+    const x = state?.modelContent?.pointX;
+    if (Number.isFinite(x) && x >= 1 && x <= 4) slider.value = String(x);
+    draw();
+  }
+  slider.addEventListener('input', draw);
+  slider.addEventListener('change', () => {
+    window.openai?.setWidgetState?.({modelContent: {pointX: Number(slider.value)}, privateContent: null}).catch(() => {});
+  });
+  window.addEventListener('openai:set_globals', event => {
+    if (event.detail?.globals?.widgetState) restore(event.detail.globals.widgetState);
+  });
+  new ResizeObserver(draw).observe(root);
+  restore(window.openai?.widgetState);
+})();
+</script>

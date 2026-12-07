@@ -12,6 +12,7 @@ class Entity {
 private:
   std::vector<std::unique_ptr<Component>> components;
   std::unordered_map<std::size_t, Component *> componentMap;
+  bool active;
 
 public:
   template <typename T, typename... Args> T *AddComponent(Args &&...args) {
@@ -32,6 +33,7 @@ public:
     T *componentPtr = component.get();
     componentMap[typeID] = componentPtr;
     components.push_back(std::move(component));
+    component.SetIsActive(true);
     return componentPtr;
   }
 
@@ -61,4 +63,10 @@ public:
     }
     return false;
   }
+
+  void SetIsActive(bool isActive) {
+    active = isActive;
+  }
+
+  bool IsActive() { return active; }
 };

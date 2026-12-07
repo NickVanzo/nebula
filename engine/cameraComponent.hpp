@@ -59,4 +59,12 @@ public:
     }
     return projectionMatrix;
   }
+
+  const float GetFOV() const {
+    return fieldOfView;
+  }
+
+  const float GetAspectRatio() const {
+    return aspectRatio;
+  }
 };

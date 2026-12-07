@@ -15,12 +15,12 @@ public:
     bool IsLoaded() const { return loaded; }
 
     // Virtual interface for resource-specific loading and unloading behavior
-    bool Load() {
+    virtual bool Load() {
         loaded = doLoad();
         return loaded;
     }
 
-    void Unload() {
+    virtual void Unload() {
         doUnload();
         loaded = false;
     }
