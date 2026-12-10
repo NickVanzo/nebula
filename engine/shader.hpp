@@ -1,78 +1,88 @@
 #pragma once
 #include "resource.hpp"
-#include "string"
 #include "vulkan/vulkan.hpp"
+#include "vulkan/vulkan_raii.hpp"
+#include <cstddef>
+#include <fstream>
 
 // Shader resource
 class Shader : public Resource {
 private:
-    vk::ShaderModule shaderModule;
-    vk::ShaderStageFlagBits stage;
+  vk::raii::ShaderModule shaderModule = nullptr;
+  vk::ShaderStageFlagBits stage;
+  const vk::raii::Device &device;
+  std::string filePath;
 
 public:
-    Shader(const std::string& id, vk::ShaderStageFlagBits shaderStage)
-        : Resource(id), stage(shaderStage) {}
+  Shader(const std::string &id, vk::ShaderStageFlagBits shaderStage,
+         const vk::raii::Device &device, std::string filePath)
+      : Resource(id), stage(shaderStage), device(device), filePath(filePath) {}
 
-    ~Shader() override {
-        Unload();
-    }
+  ~Shader() override { Unload(); }
 
-    bool Load() override {
-        // Determine file extension based on shader stage
-        std::string extension;
-        switch (stage) {
-            case vk::ShaderStageFlagBits::eVertex: extension = ".vert"; break;
-            case vk::ShaderStageFlagBits::eFragment: extension = ".frag"; break;
-            case vk::ShaderStageFlagBits::eCompute: extension = ".comp"; break;
-            default: return false;
-        }
-
-        // Load shader from file
-        std::string filePath = "shaders/" + GetId() + extension + ".spv";
-
-        // Read shader code
-        std::vector<char> shaderCode;
-        if (!ReadFile(filePath, shaderCode)) {
-            return false;
-        }
-
-        // Create shader module
-        CreateShaderModule(shaderCode);
-
-        return Resource::Load();
-    }
-
-    void Unload() override {
-        // Destroy Vulkan resources
-        if (IsLoaded()) {
-            // Get device from somewhere (e.g., singleton or parameter)
-            vk::Device device = GetDevice();
-
-            device.destroyShaderModule(shaderModule);
-
-            Resource::Unload();
-        }
-    }
-
-    // Getters for Vulkan resources
-    vk::ShaderModule GetShaderModule() const { return shaderModule; }
-    vk::ShaderStageFlagBits GetStage() const { return stage; }
+  // Getters for Vulkan resources
+  vk::ShaderModule GetShaderModule() const { return shaderModule; }
+  vk::ShaderStageFlagBits GetStage() const { return stage; }
 
 private:
-    bool ReadFile(const std::string& filePath, std::vector<char>& buffer) {
-        // Implementation to read binary file
-        // ...
-        return true; // Placeholder
+  bool doLoad() override {
+    // Determine file extension based on shader stage
+    std::string extension;
+    switch (stage) {
+    case vk::ShaderStageFlagBits::eVertex:
+      extension = ".vert";
+      break;
+    case vk::ShaderStageFlagBits::eFragment:
+      extension = ".frag";
+      break;
+    case vk::ShaderStageFlagBits::eCompute:
+      extension = ".comp";
+      break;
+    default:
+      return false;
     }
 
-    void CreateShaderModule(const std::vector<char>& code) {
-        // Implementation to create Vulkan shader module
-        // ...
+    // Read shader code
+    std::vector<char> shaderCode;
+    if (!ReadFile(filePath, shaderCode)) {
+      return false;
     }
 
-    vk::Device GetDevice() {
-        // Get device from somewhere (e.g., singleton or parameter)
-        // ...
-        return vk::Device(); // Placeholder
+    // Create shader module
+    CreateShaderModule(shaderCode);
+
+    return true;
+  }
+
+  bool doUnload() override {
+    // Destroy Vulkan resources
+    if (IsLoaded()) {
+      // Get device from somewhere (e.g., singleton or parameter)
+      shaderModule.clear();
     }
+    return true;
+  }
+
+  bool ReadFile(const std::string &filePath, std::vector<char> &buffer) {
+    std::ifstream file(filePath, std::ios::ate | std::ios::binary);
+
+    if (!file.is_open()) {
+      throw std::runtime_error("failed to open file!");
+    }
+
+    const auto fileSize = file.tellg();
+    buffer.resize(static_cast<std::size_t>(fileSize));
+    
+    file.seekg(0, std::ios::beg);
+    file.read(buffer.data(), static_cast<std::streamsize>(buffer.size()));
+    file.close();
+    return true;
+  }
+
+  void CreateShaderModule(const std::vector<char> &code) {
+    vk::ShaderModuleCreateInfo createInfo{
+        .codeSize = code.size() * sizeof(char),
+        .pCode = reinterpret_cast<const uint32_t *>(code.data())};
+    shaderModule = {device, createInfo};
+  }
 };

@@ -67,4 +67,12 @@ public:
   const float GetAspectRatio() const {
     return aspectRatio;
   }
+
+  const float GetFarPlane() const {
+    return farPlane;
+  }
+
+  const float GetNearPlane() const {
+    return nearPlane;
+  }
 };
