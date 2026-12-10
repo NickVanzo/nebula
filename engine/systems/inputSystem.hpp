@@ -1,6 +1,5 @@
 #pragma once
 #include "../events/eventBus.hpp"
-#include "../events/eventDispatcher.hpp"
 #include "../events/keyPressEvent.hpp"
 #include "../events/keyReleaseEvent.hpp"
 #include "../events/mouseMovedEvent.hpp"
@@ -12,29 +11,24 @@
 class InputSystem {
 private:
   GLFWwindow &window;
+  const std::pair<int, Key> bindings[4] = {
+      {GLFW_KEY_W, Key::W},
+      {GLFW_KEY_S, Key::S},
+      {GLFW_KEY_A, Key::A},
+      {GLFW_KEY_D, Key::D},
+  };
 
   // Key states
   std::unordered_map<Key, bool> keyStates;
 
   void UpdateKeboard() {
-    int keyPressed = glfwGetKey(&window, GLFW_KEY_W);
-    Key keyPressedRemapped = Key::Unknown;
-
-    switch (keyPressed) {
-    case GLFW_KEY_W:
-      keyPressedRemapped = Key::W;
-      break;
-    case GLFW_KEY_S:
-      keyPressedRemapped = Key::S;
-      break;
-    case GLFW_KEY_D:
-      keyPressedRemapped = Key::D;
-      break;
-    case GLFW_KEY_A:
-      keyPressedRemapped = Key::A;
-      break;
+    for (const auto &[glfwKey, key] : bindings) {
+      if (glfwGetKey(&window, glfwKey) == GLFW_PRESS) {
+        ProcessKeyPress(key, false);
+      } else {
+        ProcessKeyRelease(key);
+      }
     }
-    ProcessKeyPress(keyPressedRemapped, false);
   }
 
   void UpdateMouse() {
@@ -45,7 +39,7 @@ private:
   }
 
 public:
-  explicit InputSystem(EventBus &bus, GLFWwindow &window) : window(window) {}
+  explicit InputSystem(GLFWwindow &window) : window(window) {}
 
   void Update() {
     UpdateKeboard();

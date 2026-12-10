@@ -40,6 +40,14 @@ public:
 
   GLFWwindow *GetHandle() const { return window; }
 
+  bool WindowShouldClose() {
+    return glfwWindowShouldClose(window);
+  }
+
+  void PollOSEvents() {
+    glfwPollEvents();
+  }
+
 private:
   void initWindow() {
     if (glfwInit() != GLFW_TRUE) {

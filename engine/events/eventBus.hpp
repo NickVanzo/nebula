@@ -13,7 +13,7 @@ private:
   EventBus() = default;
 
 protected:
-  static EventBus *singleton_;
+  inline static EventBus *singleton_ = nullptr;
   std::string value_;
 
 public:

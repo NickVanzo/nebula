@@ -35,6 +35,10 @@ public:
     createLogicalDevice();
   }
 
+  ~EngineContext() {
+    device.waitIdle();
+  }
+
   const vk::raii::PhysicalDevice &GetPhyisicalDevice() const {
     return physicalDevice;
   }
@@ -82,6 +86,8 @@ public:
   const uint32_t GetGraphicsAndComputeIndex() {
     return graphicsAndComputeIndex;
   }
+
+
 
 private:
   void createInstance() {

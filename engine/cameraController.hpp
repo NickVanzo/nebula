@@ -13,7 +13,7 @@
 class CameraController : public Component, public EventListener {
 private:
   CameraComponent *camera;
-  float moveSpeed = 5.0f;
+  float moveSpeed = 50.0f;
   float rotateSpeed = 0.1f;
 
   bool moveForward = false;
@@ -45,6 +45,7 @@ public:
 
   void UpdateMovement(float deltaTime) {
     glm::vec3 movement(0.0f);
+    auto const rotation = GetRotationMatrix();
 
     if (moveForward)
       movement.z -= 1.0f;
@@ -56,7 +57,9 @@ public:
       movement.x += 1.0f;
 
     if (glm::length(movement) > 0.0f) {
-      movement = glm::normalize(movement) * moveSpeed * deltaTime;
+      movement =
+          rotation *
+          glm::vec4(glm::normalize(movement) * moveSpeed * deltaTime, 0.0f);
 
       auto transform = GetOwner()->GetComponent<TransformComponent>();
       if (transform) {
@@ -68,23 +71,27 @@ public:
   }
 
   void UpdateRotation() {
-    yaw += (float)(rotationDeltaX) / 200.f;
+    yaw -= (float)(rotationDeltaX) / 200.f;
     pitch -= (float)(rotationDeltaY) / 200.f;
 
-    rotationXpos += rotationDeltaX; // xposTmp = xpos
+    rotationXpos += rotationDeltaX;
     rotationYpos += rotationDeltaY;
 
     rotationDeltaX = 0.0f;
     rotationDeltaY = 0.0f;
 
-    glm::quat pitchRotation(std::cos(pitch / 2.0f), std::sin(pitch / 2.0f),
-                            0.0f, 0.0f);
-
-    glm::quat yawRotation(std::cos(yaw / 2.0f), 0.0f, -std::sin(yaw / 2.0f),
-                          0.0f);
-
     auto transformComponent = GetOwner()->GetComponent<TransformComponent>();
-    transformComponent->SetRotation(yawRotation * pitchRotation);
+    transformComponent->SetRotation(GetRotationMatrix());
+  }
+
+  glm::mat4 GetRotationMatrix() {
+    // fairly typical FPS style camera. we join the pitch and yaw rotations into
+    // the final rotation matrix
+
+    glm::quat pitchRotation = glm::angleAxis(pitch, glm::vec3{1.f, 0.f, 0.f});
+    glm::quat yawRotation = glm::angleAxis(yaw, glm::vec3{0.f, -1.f, 0.f});
+
+    return glm::toMat4(yawRotation) * glm::toMat4(pitchRotation);
   }
 
   void OnEvent(const Event &event) override {
@@ -93,6 +100,8 @@ public:
     // Handle key press events
     dispatcher.Dispatch<KeyPressEvent>([this](const KeyPressEvent &e) {
       switch (e.GetKeyCode()) {
+      case Key::Unknown:
+        break;
       case Key::W:
         moveForward = true;
         break;
@@ -112,6 +121,8 @@ public:
     // Handle key release events
     dispatcher.Dispatch<KeyReleaseEvent>([this](const KeyReleaseEvent &e) {
       switch (e.GetKeyCode()) {
+      case Key::Unknown:
+        break;
       case Key::W:
         moveForward = false;
         break;

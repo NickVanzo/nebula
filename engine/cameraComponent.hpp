@@ -1,11 +1,12 @@
 #pragma once
 #include "component.hpp"
 #include "entity.hpp"
+#include <glm/detail/qualifier.hpp>
 #include <glm/glm.hpp>
 #define GLM_ENABLE_EXPERIMENTAL
+#include "transformComponent.hpp"
 #include <glm/gtx/quaternion.hpp>
 #include <glm/gtx/transform.hpp>
-#include "transformComponent.hpp"
 
 // Camera component
 // Defines a viewpoint for rendering the scene by managing view and projection
@@ -60,19 +61,11 @@ public:
     return projectionMatrix;
   }
 
-  const float GetFOV() const {
-    return fieldOfView;
-  }
+  const float GetFOV() const { return fieldOfView; }
 
-  const float GetAspectRatio() const {
-    return aspectRatio;
-  }
+  const float GetAspectRatio() const { return aspectRatio; }
 
-  const float GetFarPlane() const {
-    return farPlane;
-  }
+  const float GetFarPlane() const { return farPlane; }
 
-  const float GetNearPlane() const {
-    return nearPlane;
-  }
+  const float GetNearPlane() const { return nearPlane; }
 };

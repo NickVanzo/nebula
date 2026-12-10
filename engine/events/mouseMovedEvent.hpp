@@ -1,3 +1,4 @@
+#pragma once
 #include "event.hpp"
 
 class MousedMovedEvent : public Event {

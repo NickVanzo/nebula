@@ -22,7 +22,7 @@ add_custom_command(
     VERBATIM
 )
 
-add_executable(VulkanTest main.cpp camera.cpp camera.h "${shader_binary}")
+add_executable(VulkanTest main.cpp "${shader_binary}")
 target_compile_definitions(VulkanTest PRIVATE VULKAN_HPP_NO_CONSTRUCTORS
     PARTICLE_SHADER_PATH="${shader_binary}")
 target_link_libraries(VulkanTest PRIVATE Vulkan::Vulkan glfw glm::glm)

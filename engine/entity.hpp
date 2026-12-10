@@ -15,6 +15,22 @@ private:
   bool active = true;
 
 public:
+  void Initialize() {
+    for (const auto &c : components) {
+      c->Initialize();
+    }
+  }
+
+  void Update(float deltaTime) {
+    if (!active) {
+      return;
+    }
+
+    for (const auto &c : components) {
+      c->Update(deltaTime);
+    }
+  }
+
   template <typename T, typename... Args> T *AddComponent(Args &&...args) {
     static_assert(std::is_base_of<Component, T>::value,
                   "T must derive from Component");
@@ -46,7 +62,7 @@ public:
   }
 
   template <typename T> const T *GetComponent() const {
-    auto typeID = ComponentTypeIDSystem::GetTypeID<const T*>();
+    auto typeID = ComponentTypeIDSystem::GetTypeID<T>();
     auto it = componentMap.find(typeID);
     if (it != componentMap.end()) {
       return static_cast<T *>(it->second);

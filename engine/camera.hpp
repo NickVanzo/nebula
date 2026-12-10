@@ -1,15 +1,17 @@
 #pragma once
 #include "cameraComponent.hpp"
+#include "cameraController.hpp"
 #include "entity.hpp"
 #include "frustum.hpp"
 #include "transformComponent.hpp"
 #include <glm/trigonometric.hpp>
 
-class Camera : Entity {
+class Camera : public Entity {
 public:
   Camera() {
     AddComponent<TransformComponent>()->SetPosition(glm::vec3(0.0f, 0.0f, 5.0f));
     AddComponent<CameraComponent>();
+    AddComponent<CameraController>();
   }
 
   Frustum GetFrustum() {

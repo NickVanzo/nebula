@@ -1,3 +1,4 @@
+#pragma once
 #include "event.hpp"
 
 class KeyPressEvent : public Event {
