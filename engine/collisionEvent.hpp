@@ -1,5 +1,5 @@
 #pragma once
-#include "./event.hpp"
+#include "events/event.hpp"
 #include "entity.hpp"
 
 // Specific event types

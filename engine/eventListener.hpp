@@ -1,5 +1,5 @@
 #pragma once
-#include "./event.hpp"
+#include "events/event.hpp"
 
 // Event listener interface
 class EventListener {

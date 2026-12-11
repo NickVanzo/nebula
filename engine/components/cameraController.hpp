@@ -1,11 +1,11 @@
 #pragma once
-#include "./events/eventBus.hpp"
-#include "./events/eventDispatcher.hpp"
-#include "./events/eventListener.hpp"
-#include "./events/keyPressEvent.hpp"
-#include "./events/keyReleaseEvent.hpp"
-#include "./events/mouseMovedEvent.hpp"
-#include "cameraComponent.hpp"
+#include "../events/eventBus.hpp"
+#include "../events/eventDispatcher.hpp"
+#include "../events/eventListener.hpp"
+#include "../events/keyPressEvent.hpp"
+#include "../events/keyReleaseEvent.hpp"
+#include "../events/mouseMovedEvent.hpp"
+#include "./cameraComponent.hpp"
 #include "component.hpp"
 #include "transformComponent.hpp"
 

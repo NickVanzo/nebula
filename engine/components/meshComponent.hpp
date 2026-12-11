@@ -1,6 +1,7 @@
+#pragma once
 #include "component.hpp"
-#include "resourceHandle.hpp"
-#include "mesh.hpp"
+#include "../resourceHandle.hpp"
+#include "../mesh.hpp"
 
 class MeshComponent : public Component {
     ResourceHandle<Mesh> mesh;

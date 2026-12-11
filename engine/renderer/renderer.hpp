@@ -391,7 +391,7 @@ private:
 
     // Before starting rendering, transition the swapchain image to
     // vk::ImageLayout::eColorAttachmentOptimal
-    transition_image_layout(
+    TransitionImageLayout(
         swapChain.GetSwapChain().getImages()[imageIndex],
         vk::ImageLayout::eUndefined, vk::ImageLayout::eColorAttachmentOptimal,
         {}, // srcAccessMask (no need to wait for previous operations)
@@ -400,7 +400,7 @@ private:
         vk::PipelineStageFlagBits2::eColorAttachmentOutput, // dstStage
         vk::ImageAspectFlagBits::eColor);
 
-    transition_image_layout(*depthImage, vk::ImageLayout::eUndefined,
+    TransitionImageLayout(*depthImage, vk::ImageLayout::eUndefined,
                             vk::ImageLayout::eDepthAttachmentOptimal,
                             vk::AccessFlagBits2::eDepthStencilAttachmentWrite,
                             vk::AccessFlagBits2::eDepthStencilAttachmentWrite,
@@ -412,7 +412,7 @@ private:
 
     // Transition the multisampled color image to
     // vk::ImageLayout::eColorAttachmentOptimal
-    transition_image_layout(*colorImage, vk::ImageLayout::eUndefined,
+    TransitionImageLayout(*colorImage, vk::ImageLayout::eUndefined,
                             vk::ImageLayout::eColorAttachmentOptimal,
                             vk::AccessFlagBits2::eColorAttachmentWrite,
                             vk::AccessFlagBits2::eColorAttachmentWrite,
@@ -480,7 +480,7 @@ private:
 
     // After rendering, transition the swapchain image to
     // vk::ImageLayout::ePresentSrcKHR
-    transition_image_layout(
+    TransitionImageLayout(
         swapChain.GetImage(imageIndex),
         vk::ImageLayout::eColorAttachmentOptimal,
         vk::ImageLayout::ePresentSrcKHR,
@@ -492,7 +492,7 @@ private:
     commandBuffer.end();
   }
 
-  void transition_image_layout(vk::Image image, vk::ImageLayout old_layout,
+  void TransitionImageLayout(vk::Image image, vk::ImageLayout old_layout,
                                vk::ImageLayout new_layout,
                                vk::AccessFlags2 src_access_mask,
                                vk::AccessFlags2 dst_access_mask,
