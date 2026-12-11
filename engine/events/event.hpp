@@ -1,5 +1,5 @@
 #pragma once
-#include "../keyMapping.hpp"
+#include "../enums/keyMapping.hpp"
 
 // Event base class
 class Event {
