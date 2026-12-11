@@ -1,8 +1,8 @@
 // Prepare color/depth attachments and transition the swapchain image for
 // presentation
 #pragma once
-#include "../camera.hpp"
-#include "../shader.hpp"
+#include "../entities/camera.hpp"
+#include "../resources/shader.hpp"
 #include "../window.hpp"
 #include "swapChain.hpp"
 #include "vulkan/vulkan.hpp"

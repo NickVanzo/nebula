@@ -1,5 +1,5 @@
 #pragma once
-#include "components/component.hpp"
+#include "../components/component.hpp"
 #include <cstddef>
 #include <memory>
 #include <type_traits>

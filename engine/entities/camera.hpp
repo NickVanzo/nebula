@@ -1,9 +1,9 @@
 #pragma once
-#include "components/cameraComponent.hpp"
-#include "components/cameraController.hpp"
+#include "../components/cameraComponent.hpp"
+#include "../components/cameraController.hpp"
 #include "entity.hpp"
-#include "frustum.hpp"
-#include "components/transformComponent.hpp"
+#include "../math/frustum.hpp"
+#include "../components/transformComponent.hpp"
 #include <glm/trigonometric.hpp>
 
 class Camera : public Entity {

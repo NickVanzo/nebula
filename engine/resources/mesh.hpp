@@ -1,8 +1,8 @@
 #pragma once
 #include "resource.hpp"
-#include "boundingBox.hpp"
+#include "../math/boundingBox.hpp"
 #include "vulkan/vulkan.hpp"
-#include "vertex.hpp"
+#include "../renderer/vertex.hpp"
 
 // Mesh resource
 class Mesh : public Resource {

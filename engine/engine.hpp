@@ -1,5 +1,5 @@
 #pragma once
-#include "camera.hpp"
+#include "entities/camera.hpp"
 #include "chrono"
 #include "engineContext.hpp"
 #include "renderer/renderer.hpp"

@@ -1,6 +1,6 @@
 #pragma once
-#include "events/event.hpp"
-#include "entity.hpp"
+#include "event.hpp"
+#include "../entities/entity.hpp"
 
 // Specific event types
 class CollisionEvent : public Event {

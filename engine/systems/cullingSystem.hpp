@@ -1,9 +1,9 @@
 #include "vector"
-#include "entity.hpp"
-#include "components/transformComponent.hpp"
-#include "frustum.hpp"
-#include "camera.hpp"
-#include "components/meshComponent.hpp"
+#include "../entities/entity.hpp"
+#include "../components/transformComponent.hpp"
+#include "../math/frustum.hpp"
+#include "../entities/camera.hpp"
+#include "../components/meshComponent.hpp"
 
 class CullingSystem {
 private:

@@ -1,6 +1,6 @@
 #pragma once
 #include "component.hpp"
-#include "../entity.hpp"
+#include "../entities/entity.hpp"
 #include <glm/detail/qualifier.hpp>
 #include <glm/glm.hpp>
 #define GLM_ENABLE_EXPERIMENTAL
